@@ -1,8 +1,13 @@
 package com.example.owtorka_do_kartkowy;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.SeekBar;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,6 +20,9 @@ public class MainActivity extends AppCompatActivity {
     private EditText editText, editText2, editTextNumberDecimal;
     private TextView textView2;
     private SeekBar seekBar;
+    private Switch aswitch;
+    private RadioGroup radioGroup;
+    private RadioButton radioButton1, radioButton2, radioButton3;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +39,26 @@ public class MainActivity extends AppCompatActivity {
         editTextNumberDecimal = findViewById(R.id.editTextNumberDecimal);
         textView2 = findViewById(R.id.textView2);
         seekBar = findViewById(R.id.seekBar);
+        aswitch = findViewById(R.id.switch1);
+        radioGroup = findViewById(R.id.radioGroup);
+        radioButton1 = findViewById(R.id.radioButton1);
+        radioButton2 = findViewById(R.id.radioButton2);
+        radioButton3 = findViewById(R.id.radioButton3);
+
+        aswitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+               if(b) {
+                   textView2.setVisibility(View.GONE);
+                   seekBar.setVisibility(View.GONE);
+               }
+               else{
+                   textView2.setVisibility(View.VISIBLE);
+                   seekBar.setVisibility(View.VISIBLE);
+               }
+
+            }
+        });
 
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
