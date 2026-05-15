@@ -2,8 +2,10 @@ package com.example.owtorka_do_kartkowy;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.SeekBar;
@@ -23,6 +25,8 @@ public class MainActivity extends AppCompatActivity {
     private Switch aswitch;
     private RadioGroup radioGroup;
     private RadioButton radioButton1, radioButton2, radioButton3;
+    private Button button;
+    private ListView lista;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +48,8 @@ public class MainActivity extends AppCompatActivity {
         radioButton1 = findViewById(R.id.radioButton1);
         radioButton2 = findViewById(R.id.radioButton2);
         radioButton3 = findViewById(R.id.radioButton3);
+        button = findViewById(R.id.button);
+        lista = findViewById(R.id.lista);
 
         aswitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -76,5 +82,21 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
-    }
+
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String rodzaj = "";
+                if(radioButton1.isChecked()){
+                    rodzaj = "Papierowa";
+                }
+                else if(radioButton2.isChecked()){
+                    rodzaj = "Audio";
+                }
+                else if(radioButton3.isChecked()){
+                    rodzaj = "PDF";
+                }
+            }
+        });
+     }
 }

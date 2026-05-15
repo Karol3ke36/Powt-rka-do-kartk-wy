@@ -52,4 +52,15 @@ public class Ksiazka {
     public void setPromocja(int promocja) {
         this.promocja = promocja;
     }
+
+    @Override
+    public String toString() {
+        return "Ksiazka{" +
+                "tytul='" + tytul + '\'' +
+                ", autor='" + autor + '\'' +
+                ", rodzaj='" + rodzaj + '\'' +
+                ", cena=" + cena +
+                ", promocja=" + promocja +
+                '}';
+    }
 }
