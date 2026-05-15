@@ -18,6 +18,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
     private EditText editText, editText2, editTextNumberDecimal;
     private TextView textView2;
@@ -27,6 +30,8 @@ public class MainActivity extends AppCompatActivity {
     private RadioButton radioButton1, radioButton2, radioButton3;
     private Button button;
     private ListView lista;
+    private int promocja;
+    private List<Ksiazka> listaKsiazek;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +56,8 @@ public class MainActivity extends AppCompatActivity {
         button = findViewById(R.id.button);
         lista = findViewById(R.id.lista);
 
+        listaKsiazek = new ArrayList<>();
+
         aswitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
@@ -69,7 +76,8 @@ public class MainActivity extends AppCompatActivity {
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
-                textView2.setText("Na promocji: "+String.valueOf(i)+" %");
+                promocja = i;
+                textView2.setText("Na promocji: "+String.valueOf(promocja)+" %");
             }
 
             @Override
@@ -96,6 +104,11 @@ public class MainActivity extends AppCompatActivity {
                 else if(radioButton3.isChecked()){
                     rodzaj = "PDF";
                 }
+                String tytul = String.valueOf(editText.getText());
+                String autor = String.valueOf(editText2.getText());
+                Float cena = Float.parseFloat(String.valueOf(editTextNumberDecimal.getText()));
+
+                listaKsiazek.add(new Ksiazka(tytul, rodzaj, cena, promocja, autor));
             }
         });
      }
