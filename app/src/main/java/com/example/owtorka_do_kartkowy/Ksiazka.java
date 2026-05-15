@@ -55,12 +55,6 @@ public class Ksiazka {
 
     @Override
     public String toString() {
-        return "Ksiazka{" +
-                "tytul='" + tytul + '\'' +
-                ", autor='" + autor + '\'' +
-                ", rodzaj='" + rodzaj + '\'' +
-                ", cena=" + cena +
-                ", promocja=" + promocja +
-                '}';
+        return "Autor: "+autor+"\nTytuł: "+tytul+"\nRodzaj: "+rodzaj+"\nCena: "+cena+"zł\nPromocja: "+promocja+"%";
     }
 }

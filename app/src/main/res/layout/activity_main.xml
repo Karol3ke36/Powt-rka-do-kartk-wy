@@ -82,7 +82,7 @@
         android:textSize="25dp"/>
 
 
-    <RadioGroup
+    <!--<RadioGroup
         android:id="@+id/radioGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -104,8 +104,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="PDF" />
-    </RadioGroup>
-
+    </RadioGroup>-->
+    <Spinner
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/typyKsiazek"
+        android:id="@+id/spiner"
+    />
     <Button
         android:id="@+id/button"
         android:layout_width="match_parent"
@@ -115,7 +120,8 @@
     <ListView
         android:id="@+id/lista"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:layout_weight="1"/>
 
 
 </LinearLayout>

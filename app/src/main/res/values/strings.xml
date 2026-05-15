@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">owtorka_do_kartkowy</string>
+    <string-array name="typyKsiazek">
+        <item>Papierowa</item>
+        <item>Audio</item>
+        <item>PDF</item>
+    </string-array>
 </resources>
